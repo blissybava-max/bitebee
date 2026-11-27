@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="images/logo-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BiteBee – Fresh food, delivered happy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>function fb(i){const s=document.createElement('span');s.className='emo';s.textContent=i.dataset.e;i.replaceWith(s)}</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#home" class="brand" aria-label="BiteBee home">
+      <img class="logo" src="images/logo-icon.png" alt="" data-e="🐝" onerror="fb(this)">
+      BiteBee.
+    </a>
+    <nav id="nav">
+      <a href="#home" class="on">Home</a><a href="#categories">Categories</a><a href="#menu">Our Menu</a><a href="#offers">Offers</a><a href="#contact">Contact</a>
+    </nav>
+    <form class="search" role="search" onsubmit="event.preventDefault();searchFood(this.q.value)">
+      <input name="q" placeholder="Search your favourite food…" aria-label="Search food">
+      <button aria-label="Search">🔍</button>
+    </form>
+    <button class="cartbtn" id="openCart" aria-label="Open basket">🛍️ Cart <b id="count">0</b></button>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="home">
+<div class="hero">
+  <span class="lf">🍃</span><span class="lf">🍃</span><span class="lf">🍃</span>
+  <div class="wrap">
+    <div>
+      <p class="kicker">🍃 Freshness in every bite</p>
+      <h1>Eat fresh.<br>Live <em>happy.</em></h1>
+      <p class="lead">Discover delicious food made with fresh ingredients. Your favourite meals, delivered straight to your door.</p>
+      <div class="btns"><a class="btn solid" href="#menu">Explore menu →</a><a class="btn line" href="#categories">Discover more</a></div>
+      <div class="stats">
+        <div><i>🍴</i><p><strong>50+</strong><span>Food choices</span></p></div>
+        <div><i>⭐</i><p><strong>4.9/5</strong><span>Customer rating</span></p></div>
+        <div><i>⏱️</i><p><strong>30 min</strong><span>Average delivery</span></p></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="blob"></div>
+      <img class="hero-photo" src="images/hero-burger.png" alt="A fresh burger" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true">
+      <svg class="hero-burger" viewBox="0 0 400 360" role="img" aria-label="A fresh burger">
+        <ellipse cx="200" cy="318" rx="170" ry="26" fill="#8a5a2b"/><ellipse cx="200" cy="308" rx="170" ry="26" fill="#b57a3f"/>
+        <path d="M60 250q0-40 140-40t140 40q0 34-140 34T60 250z" fill="#e8a24c"/>
+        <path d="M52 230q70 36 148 18t148-18q-8 22-148 34T52 230z" fill="#2fa84f"/>
+        <path d="M70 214q130 30 260 0l-10 18q-120 28-240 0z" fill="#f6b92a"/>
+        <path d="M80 214h240l-14 30H94z" fill="#fbd04a"/>
+        <rect x="70" y="190" width="260" height="36" rx="18" fill="#6b3a1c"/>
+        <path d="M76 176q124 30 248 0l8 12q-132 32-264 0z" fill="#e63b2e"/>
+        <path d="M64 160q136 32 272 0l4 14q-140 34-280 0z" fill="#58c04a"/>
+        <path d="M58 150q-6-80 142-80t142 80q-142 22-284 0z" fill="#e8a24c"/>
+        <path d="M70 120q20-34 130-40" stroke="#fff" stroke-opacity=".35" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <g fill="#fff3d6"><ellipse cx="130" cy="108" rx="9" ry="4" transform="rotate(-20 130 108)"/><ellipse cx="190" cy="90" rx="9" ry="4"/><ellipse cx="250" cy="102" rx="9" ry="4" transform="rotate(20 250 102)"/><ellipse cx="160" cy="130" rx="9" ry="4" transform="rotate(-10 160 130)"/><ellipse cx="230" cy="132" rx="9" ry="4" transform="rotate(10 230 132)"/><ellipse cx="290" cy="128" rx="9" ry="4" transform="rotate(30 290 128)"/></g>
+      </svg>
+      <div class="tag"><b>Fresh ingredients</b>Made with care</div>
+      <div class="tag two"><span>★</span><div><b>Customer favourite</b><small>Highly rated dishes</small></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="categories"><div class="wrap catrow">
+  <div><p class="kicker">🍃 Explore our world</p><h2>What’s on your <em>mind?</em></h2><p class="sub">Find something delicious for every craving.</p></div>
+  <div class="cats" id="cats"></div>
+  <a class="viewall" href="#menu">View all →</a>
+</div></section>
+
+<section id="menu" style="padding-top:0"><div class="wrap menu-grid">
+  <div class="intro">
+    <p class="kicker">🍃 Made for your cravings</p><h2>Our popular <em>picks.</em></h2><p class="sub" id="menuSub">Handpicked favourites you’ll love.</p>
+    <p class="pill">Freshly prepared</p>
+    <label class="veg"><input type="checkbox" id="vegOnly"> Veg only</label>
+  </div>
+  <div class="picks" id="picks"></div>
+  <div class="promo" id="offers">
+    <div class="pt"><p class="kicker" style="color:var(--lime)">A little something for you</p>
+      <h2>Good food.<br><em>Better deals.</em></h2>
+      <p>Enjoy 20% off your first order.</p>
+      <div class="code"><div>USE CODE<b>BEE20</b></div><button id="copyCode">Copy code</button></div></div>
+    <div class="drink"><img src="images/mint-lime-cooler.png" alt="" data-e="🥤" onerror="fb(this)"></div>
+    <div class="off"><b>20%</b>OFF</div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="perks">
+    <div class="perk"><i>🌿</i><div><strong>Fresh ingredients</strong><span>Carefully selected ingredients.</span></div></div>
+    <div class="perk"><i>🚀</i><div><strong>Quick delivery</strong><span>Delicious food, faster.</span></div></div>
+    <div class="perk"><i>💚</i><div><strong>Made with love</strong><span>Happiness in every bite.</span></div></div>
+  </div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap foot">
+  <div><div class="brand"><img class="logo" src="images/logo-icon.png" alt="" data-e="🐝" onerror="fb(this)">BiteBee.</div><p style="margin-top:8px">Fresh cravings. Happy living.</p></div>
+  <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#categories">Categories</a></li><li><a href="#menu">Our Menu</a></li><li><a href="#offers">Offers</a></li></ul></div>
+  <div><h4>Information</h4><ul><li><a href="#contact">About Us</a></li><li><a href="#contact">Privacy Policy</a></li><li><a href="#contact">Terms &amp; Conditions</a></li><li><a href="#contact">Help Centre</a></li></ul></div>
+  <div><h4>Follow us</h4><div class="soc"><a href="#contact" aria-label="Instagram">IG</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="X">X</a></div></div>
+  <div class="copy">© 2026 BiteBee. All rights reserved.<br>Made for food lovers 💚</div>
+</div></footer>
+
+
+<div class="scrim" id="scrim"></div>
+<aside id="basket" aria-label="Your basket" aria-hidden="true">
+  <header><div><h3>Your Basket</h3><p class="sub">Delicious choices inside!</p></div><button id="closeCart" aria-label="Close basket" style="font-size:1.6rem">✕</button></header>
+  <div class="items" id="items"></div>
+  <form class="coupon" id="couponForm"><input id="couponIn" placeholder="Coupon code" aria-label="Coupon code"><button>Apply</button></form>
+  <p class="cmsg" id="cmsg" role="status"></p>
+  <dl class="sum"><div><dt>Subtotal</dt><dd id="sub">₹0</dd></div><div id="discRow" hidden><dt>BEE20 discount</dt><dd id="disc">−₹0</dd></div><div><dt>Delivery</dt><dd id="del">₹0</dd></div></dl>
+  <div class="total"><span>Total amount</span><b id="total">₹0</b></div>
+  <button class="btn solid" id="checkout" style="justify-content:center">Proceed to checkout →</button>
+</aside>
+<dialog id="co">
+  <form id="coForm"><h3>Almost there</h3>
+    <label class="fld">Full name<input id="fName" required autocomplete="name"></label>
+    <label class="fld">Phone<input type="tel" required pattern="[0-9 +]{10,14}" autocomplete="tel"></label>
+    <label class="fld">Delivery address<textarea rows="2" required autocomplete="street-address"></textarea></label>
+    <div class="pay"><label><input type="radio" name="pay" checked> UPI</label><label><input type="radio" name="pay"> Card</label><label><input type="radio" name="pay"> Cash on delivery</label></div>
+    <button class="btn solid" style="width:100%;justify-content:center">Place order · <span id="payAmt">₹0</span></button>
+    <button type="button" class="btn" id="coClose" style="width:100%;justify-content:center;margin-top:6px">Cancel</button>
+  </form>
+  <div id="coDone" hidden><div class="big">🎉</div><h3>Order placed, <span id="coName"></span>!</h3><p class="sub">Your food will arrive in about 30 minutes.</p><button class="btn solid" id="coClose2" style="margin-top:18px">Back to menu</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
